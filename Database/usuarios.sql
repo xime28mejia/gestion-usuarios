@@ -19,3 +19,6 @@ CREATE TABLE IF NOT EXISTS usuarios (
 -- Contraseña: 'password' (encriptada con bcrypt)
 INSERT INTO usuarios (nombre, email, password, rol) VALUES 
 ('Administrador', 'admin@sistema.com', '$2y$10$92IXUNPkj0r0Q5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', 'admin');
+
+-- Agregar columna avatar
+ALTER TABLE usuarios ADD COLUMN avatar VARCHAR(255) DEFAULT NULL;

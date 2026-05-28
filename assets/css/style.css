@@ -207,12 +207,14 @@ h2 {
 /* ── Form container ── */
 .form-container {
     max-width: 480px;
-    margin: 0 auto;
+    margin: 50px auto;
     background: var(--white);
     padding: 36px;
     border-radius: var(--radius-lg);
     border: 1px solid var(--gray-200);
     box-shadow: var(--shadow);
+    
+    
 }
 
 .form-container h2 {

@@ -11,10 +11,19 @@ class UsuarioController {
         $this->usuarioModel = new Usuario();
     }
 
-    // Listar usuarios (solo admin)
+    //Index
     public function index() {
         AuthMiddleware::adminOnly();
-        $usuarios = $this->usuarioModel->getAll();
+        
+        $page   = isset($_GET['page']) ? (int)$_GET['page'] : 1;
+        $search = isset($_GET['search']) ? trim($_GET['search']) : '';
+        $rol    = isset($_GET['rol']) ? trim($_GET['rol']) : '';
+        $limit  = 10;
+
+        $usuarios = $this->usuarioModel->getAllPaginated($page, $limit, $search, $rol);
+        $total    = $this->usuarioModel->countAll($search, $rol);
+        $totalPages = ceil($total / $limit);
+
         require_once __DIR__ . '/../views/usuarios/index.php';
     }
 
@@ -193,5 +202,56 @@ class UsuarioController {
             exit();
         }
     }
+
+    // Subir avatar
+    public function uploadAvatar() {
+        AuthMiddleware::check();
+        if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+            $id = $_SESSION['user_id'];
+
+            if (!isset($_FILES['avatar']) || $_FILES['avatar']['error'] !== UPLOAD_ERR_OK) {
+                $_SESSION['flash_error'] = 'Error al subir el archivo';
+                header('Location: index.php?controller=usuario&action=perfil');
+                exit();
+            }
+
+            $file     = $_FILES['avatar'];
+            $ext      = strtolower(pathinfo($file['name'], PATHINFO_EXTENSION));
+            $allowed  = ['jpg', 'jpeg', 'png', 'gif', 'webp'];
+            $maxSize  = 2 * 1024 * 1024; // 2MB
+
+            if (!in_array($ext, $allowed)) {
+                $_SESSION['flash_error'] = 'Solo se permiten imágenes JPG, PNG, GIF o WEBP';
+                header('Location: index.php?controller=usuario&action=perfil');
+                exit();
+            }
+
+            if ($file['size'] > $maxSize) {
+                $_SESSION['flash_error'] = 'La imagen no puede pesar más de 2MB';
+                header('Location: index.php?controller=usuario&action=perfil');
+                exit();
+            }
+
+            $filename = 'avatar_' . $id . '_' . time() . '.' . $ext;
+            $destino  = BASE_PATH . '/assets/uploads/' . $filename;
+
+            if (move_uploaded_file($file['tmp_name'], $destino)) {
+                // Borrar avatar anterior si existe
+                $current = $this->usuarioModel->getById($id);
+                if (!empty($current['avatar'])) {
+                    $old = BASE_PATH . '/assets/uploads/' . $current['avatar'];
+                    if (file_exists($old)) unlink($old);
+                }
+                $this->usuarioModel->updateAvatar($id, $filename);
+                $_SESSION['flash_success'] = 'Avatar actualizado correctamente';
+            } else {
+                $_SESSION['flash_error'] = 'Error al guardar la imagen';
+            }
+
+            header('Location: index.php?controller=usuario&action=perfil');
+            exit();
+        }
+    }
+
 }
 ?>

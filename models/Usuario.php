@@ -41,7 +41,7 @@ class Usuario {
 
     // Obtener usuario por ID
     public function getById($id) {
-        $stmt = $this->db->prepare("SELECT id, nombre, email, rol, activo, ultimo_acceso, created_at, updated_at FROM usuarios WHERE id = ?");
+        $stmt = $this->db->prepare("SELECT id, nombre, email, rol, activo, ultimo_acceso, created_at, updated_at, avatar FROM usuarios WHERE id = ?");
         $stmt->execute([$id]);
         return $stmt->fetch(PDO::FETCH_ASSOC);
     }
@@ -107,5 +107,66 @@ class Usuario {
         $stmt->execute($params);
         return $stmt->fetch() ? true : false;
     }
+
+    // Obtener usuarios con paginación y búsqueda
+    public function getAllPaginated($page = 1, $limit = 10, $search = '', $rol = '') {
+        $offset = ($page - 1) * $limit;
+        $sql = "SELECT id, nombre, email, rol, activo, ultimo_acceso, created_at 
+                FROM usuarios WHERE 1=1";
+        $params = [];
+
+        if (!empty($search)) {
+            $sql .= " AND (nombre LIKE ? OR email LIKE ?)";
+            $params[] = "%$search%";
+            $params[] = "%$search%";
+        }
+
+        if (!empty($rol)) {
+            $sql .= " AND rol = ?";
+            $params[] = $rol;
+        }
+
+        $sql .= " ORDER BY id DESC LIMIT ? OFFSET ?";
+
+        $stmt = $this->db->prepare($sql);
+
+        $i = 1;
+        foreach ($params as $param) {
+            $stmt->bindValue($i++, $param, PDO::PARAM_STR);
+        }
+        $stmt->bindValue($i++, (int)$limit,  PDO::PARAM_INT);
+        $stmt->bindValue($i,   (int)$offset, PDO::PARAM_INT);
+
+        $stmt->execute();
+        return $stmt->fetchAll(PDO::FETCH_ASSOC);
+    }
+
+    // Contar total de usuarios para la paginación
+    public function countAll($search = '', $rol = '') {
+        $sql = "SELECT COUNT(*) FROM usuarios WHERE 1=1";
+        $params = [];
+
+        if (!empty($search)) {
+            $sql .= " AND (nombre LIKE ? OR email LIKE ?)";
+            $params[] = "%$search%";
+            $params[] = "%$search%";
+        }
+
+        if (!empty($rol)) {
+            $sql .= " AND rol = ?";
+            $params[] = $rol;
+        }
+
+        $stmt = $this->db->prepare($sql);
+        $stmt->execute($params);
+        return $stmt->fetchColumn();
+    }
+
+    // Guardar avatar
+    public function updateAvatar($id, $filename) {
+        $stmt = $this->db->prepare("UPDATE usuarios SET avatar = ? WHERE id = ?");
+        return $stmt->execute([$filename, $id]);
+    }
+
 }
 ?>
