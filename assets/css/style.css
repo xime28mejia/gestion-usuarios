@@ -1,0 +1,482 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+:root {
+    --blue-900: #0f2d5e;
+    --blue-800: #1a3f7a;
+    --blue-700: #1e4d96;
+    --blue-600: #2563b0;
+    --blue-500: #3b82cc;
+    --blue-100: #dbeafe;
+    --blue-50:  #eff6ff;
+
+    --gray-900: #111827;
+    --gray-800: #1f2937;
+    --gray-700: #374151;
+    --gray-500: #6b7280;
+    --gray-400: #9ca3af;
+    --gray-200: #e5e7eb;
+    --gray-100: #f3f4f6;
+    --gray-50:  #f9fafb;
+
+    --success-bg:     #f0fdf4;
+    --success-border: #86efac;
+    --success-text:   #166534;
+    --danger-bg:      #fef2f2;
+    --danger-border:  #fca5a5;
+    --danger-text:    #991b1b;
+    --warning-bg:     #fffbeb;
+    --warning-border: #fcd34d;
+    --warning-text:   #92400e;
+
+    --white: #ffffff;
+    --radius-sm: 6px;
+    --radius:    10px;
+    --radius-lg: 14px;
+    --shadow-sm: 0 1px 2px rgba(0,0,0,.06);
+    --shadow:    0 4px 12px rgba(0,0,0,.08);
+    --shadow-lg: 0 8px 32px rgba(0,0,0,.10);
+    --transition: all .18s ease;
+}
+
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+
+body {
+    font-family: 'Inter', system-ui, sans-serif;
+    background: var(--gray-100);
+    background-image: linear-gradient(135deg, #e8f0fe 0%, #f0f4ff 40%, #f3f4f6 100%);
+    min-height: 100vh;
+    color: var(--gray-900);
+    padding: 24px 16px;
+    line-height: 1.6;
+    font-size: 15px;
+}
+
+/* ── Container ── */
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    background: var(--white);
+    border-radius: 18px;
+    box-shadow: var(--shadow-lg);
+    overflow: hidden;
+    border: 1px solid var(--gray-200);
+}
+
+/* ── Nav ── */
+nav {
+    background: linear-gradient(90deg, var(--blue-900) 0%, var(--blue-700) 100%);
+    padding: 0 28px;
+    display: flex;
+    align-items: center;
+    min-height: 60px;
+    gap: 2px;
+    flex-wrap: wrap;
+    position: relative;
+}
+
+nav::before {
+    content: 'GU';
+    font-weight: 700;
+    font-size: 13px;
+    letter-spacing: .12em;
+    color: var(--white);
+    background: rgba(255,255,255,.15);
+    border: 1px solid rgba(255,255,255,.25);
+    padding: 5px 12px;
+    border-radius: 6px;
+    margin-right: 16px;
+}
+
+nav a {
+    color: rgba(255,255,255,.8);
+    text-decoration: none;
+    padding: 7px 14px;
+    border-radius: var(--radius-sm);
+    font-size: .85rem;
+    font-weight: 500;
+    transition: var(--transition);
+    letter-spacing: .01em;
+}
+
+nav a:hover {
+    background: rgba(255,255,255,.15);
+    color: var(--white);
+    text-decoration: none;
+}
+
+nav a:last-child {
+    margin-left: auto;
+    color: rgba(255,180,180,.9);
+}
+
+nav a:last-child:hover {
+    background: rgba(220,38,38,.25);
+    color: #fca5a5;
+}
+
+/* ── Page padding ── */
+.container > *:not(nav) {
+    padding: 32px 36px;
+}
+
+/* ── Headings ── */
+h1 {
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: var(--gray-900);
+    letter-spacing: -.025em;
+    margin-bottom: 24px;
+    padding-bottom: 14px;
+    border-bottom: 2px solid var(--blue-100);
+}
+
+h1::before {
+    content: '';
+    display: inline-block;
+    width: 4px;
+    height: 1.2em;
+    background: var(--blue-600);
+    border-radius: 2px;
+    margin-right: 12px;
+    vertical-align: middle;
+}
+
+h2 {
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--gray-900);
+    letter-spacing: -.02em;
+    margin-bottom: 24px;
+}
+
+/* ── Alerts ── */
+.alert {
+    padding: 14px 18px;
+    margin-bottom: 20px;
+    border-radius: var(--radius);
+    font-size: .875rem;
+    font-weight: 500;
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    border-left: 4px solid transparent;
+    animation: alertIn .22s ease;
+}
+
+@keyframes alertIn {
+    from { opacity:0; transform: translateX(-6px); }
+    to   { opacity:1; transform: translateX(0); }
+}
+
+.alert-success {
+    background: var(--success-bg);
+    color: var(--success-text);
+    border-color: var(--success-text);
+    border-left-width: 4px;
+    border-top: 1px solid var(--success-border);
+    border-right: 1px solid var(--success-border);
+    border-bottom: 1px solid var(--success-border);
+}
+
+.alert-success::before {
+    content: '✓';
+    font-weight: 800;
+    font-size: 1rem;
+    flex-shrink: 0;
+}
+
+.alert-error {
+    background: var(--danger-bg);
+    color: var(--danger-text);
+    border-color: var(--danger-text);
+    border-left-width: 4px;
+    border-top: 1px solid var(--danger-border);
+    border-right: 1px solid var(--danger-border);
+    border-bottom: 1px solid var(--danger-border);
+}
+
+.alert-error::before {
+    content: '✕';
+    font-weight: 800;
+    font-size: 1rem;
+    flex-shrink: 0;
+}
+
+.alert ul { margin:0; padding-left: 16px; }
+
+/* ── Form container ── */
+.form-container {
+    max-width: 480px;
+    margin: 0 auto;
+    background: var(--white);
+    padding: 36px;
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--gray-200);
+    box-shadow: var(--shadow);
+}
+
+.form-container h2 {
+    text-align: center;
+    margin-bottom: 8px;
+}
+
+.form-container h2::after {
+    content: '';
+    display: block;
+    width: 40px;
+    height: 3px;
+    background: var(--blue-600);
+    border-radius: 2px;
+    margin: 10px auto 24px;
+}
+
+/* ── Form groups ── */
+.form-group {
+    margin-bottom: 18px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 6px;
+    font-weight: 600;
+    font-size: .78rem;
+    color: var(--gray-700);
+    letter-spacing: .07em;
+    text-transform: uppercase;
+}
+
+.form-group input,
+.form-group select {
+    width: 100%;
+    padding: 10px 14px;
+    border: 1.5px solid var(--gray-200);
+    border-radius: var(--radius-sm);
+    font-family: inherit;
+    font-size: .925rem;
+    color: var(--gray-900);
+    background: var(--gray-50);
+    transition: var(--transition);
+    outline: none;
+}
+
+.form-group input:hover,
+.form-group select:hover {
+    border-color: var(--blue-500);
+    background: var(--white);
+}
+
+.form-group input:focus,
+.form-group select:focus {
+    border-color: var(--blue-600);
+    background: var(--white);
+    box-shadow: 0 0 0 3px rgba(37,99,176,.14);
+}
+
+.form-group input:disabled,
+.form-group select:disabled {
+    background: var(--gray-100);
+    color: var(--gray-500);
+    cursor: not-allowed;
+    border-color: var(--gray-200);
+}
+
+.form-group input[type="checkbox"] {
+    width: auto;
+    accent-color: var(--blue-600);
+    transform: scale(1.2);
+    margin-right: 8px;
+}
+
+.form-group label:has(input[type="checkbox"]) {
+    display: flex;
+    align-items: center;
+    text-transform: none;
+    font-size: .9rem;
+    font-weight: 500;
+    letter-spacing: 0;
+    color: var(--gray-700);
+    cursor: pointer;
+}
+
+/* ── Buttons ── */
+button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    background: var(--blue-700);
+    color: var(--white);
+    padding: 10px 24px;
+    border: none;
+    border-radius: var(--radius-sm);
+    font-family: inherit;
+    font-size: .875rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--transition);
+    letter-spacing: .02em;
+    position: relative;
+    overflow: hidden;
+}
+
+button::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: rgba(255,255,255,0);
+    transition: background .15s ease;
+}
+
+button:hover {
+    background: var(--blue-900);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 14px rgba(15,45,94,.35);
+}
+
+button:active {
+    transform: translateY(0);
+    box-shadow: none;
+}
+
+/* ── Table ── */
+.table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    font-size: .875rem;
+    border: 1px solid var(--gray-200);
+    border-radius: var(--radius);
+    overflow: hidden;
+}
+
+.table thead {
+    background: linear-gradient(90deg, var(--blue-900), var(--blue-700));
+}
+
+.table th {
+    padding: 13px 18px;
+    text-align: left;
+    font-weight: 600;
+    font-size: .75rem;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,.9);
+    white-space: nowrap;
+}
+
+.table td {
+    padding: 13px 18px;
+    border-bottom: 1px solid var(--gray-100);
+    color: var(--gray-700);
+    vertical-align: middle;
+}
+
+.table tbody tr {
+    transition: background .12s ease;
+}
+
+.table tbody tr:hover {
+    background: var(--blue-50);
+}
+
+.table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+/* Acciones en tabla */
+.table td a {
+    display: inline-flex;
+    align-items: center;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: .78rem;
+    font-weight: 600;
+    margin-right: 4px;
+    transition: var(--transition);
+    text-decoration: none;
+}
+
+.table td a:first-of-type {
+    background: var(--blue-50);
+    color: var(--blue-700);
+    border: 1px solid var(--blue-100);
+}
+
+.table td a:first-of-type:hover {
+    background: var(--blue-600);
+    color: var(--white);
+    border-color: var(--blue-600);
+    text-decoration: none;
+    transform: translateY(-1px);
+}
+
+.table td a:last-of-type {
+    background: var(--danger-bg);
+    color: var(--danger-text);
+    border: 1px solid var(--danger-border);
+}
+
+.table td a:last-of-type:hover {
+    background: #dc2626;
+    color: var(--white);
+    border-color: #dc2626;
+    text-decoration: none;
+    transform: translateY(-1px);
+}
+
+/* ── Links generales ── */
+a {
+    color: var(--blue-700);
+    text-decoration: none;
+    transition: var(--transition);
+}
+
+a:hover {
+    color: var(--blue-900);
+    text-decoration: underline;
+}
+
+.form-container p {
+    text-align: center;
+    margin-top: 22px;
+    font-size: .875rem;
+    color: var(--gray-500);
+}
+
+/* ── Responsive ── */
+@media (max-width: 768px) {
+    body { padding: 10px 8px; }
+    .container > *:not(nav) { padding: 20px 16px; }
+    nav { padding: 0 16px; }
+    nav a { padding: 5px 10px; font-size: .8rem; }
+    nav a:last-child { margin-left: 0; }
+    .form-container { padding: 24px 18px; }
+
+    .table, .table thead, .table tbody,
+    .table th, .table td, .table tr { display: block; }
+    .table thead { display: none; }
+    .table tr {
+        background: var(--white);
+        border: 1px solid var(--gray-200);
+        border-radius: var(--radius);
+        margin-bottom: 12px;
+        padding: 14px;
+        box-shadow: var(--shadow-sm);
+    }
+    .table td {
+        border: none;
+        padding: 6px 0;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-size: .85rem;
+    }
+    .table td::before {
+        content: attr(data-label);
+        font-weight: 700;
+        font-size: .72rem;
+        text-transform: uppercase;
+        color: var(--gray-500);
+        letter-spacing: .05em;
+    }
+}
