@@ -40,4 +40,20 @@
 
 ## Capturas
 
-[Insertar aquí capturas de pantalla]
+### Login
+![Login](screenshots/login.png)
+
+### Registro
+![Registro](screenshots/registro_usu.png)
+
+### Lista de Usuarios
+![Usuarios](screenshots/list_usuarios.png)
+
+### Crear Usuario
+![Nuevo Usuario](screenshots/new_usuario.png)
+
+### Perfil
+![Perfil](screenshots/perfil.png)
+
+### Cambiar Contraseña
+![Contraseña](screenshots/contrasenia.png)
